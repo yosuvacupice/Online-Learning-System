@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <div class="card" style="max-width:400px; margin:auto;">
+        <h2>Create Account</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div style="color:red; font-size:14px; margin-bottom:10px;">
+                    {{ form.errors }}
+                </div>
+            {% endif %}
+
+            <label>Username</label>
+            {{ form.username }}
+
+            <label>Email</label>
+            {{ form.email }}
+
+            <label>Password</label>
+            {{ form.password1 }}
+
+            <label>Confirm Password</label>
+            {{ form.password2 }}
+
+            <div style="text-align:center; margin-top:15px;">
+                <button type="submit">Register</button>
+            </div>
+        </form>
+
+        <p style="text-align:center; margin-top:15px;">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+    </div>
+</div>
+
+</body>
+</html>

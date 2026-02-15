@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+env/
+
+# Database
+db.sqlite3
+
+# Media files (user uploads)
+media/
+
+# VS Codecd /
+.vscode/
+
+# PythonAnywhere
+*.log

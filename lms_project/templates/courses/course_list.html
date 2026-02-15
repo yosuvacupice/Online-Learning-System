@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Courses</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Available Courses</h2>
+
+    {% for course in courses %}
+    <div class="card">
+
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>{{ course.title }}</h3>
+
+            {% if course.is_paid %}
+                <span style="background:#ff4d4d; color:white; padding:5px 10px; border-radius:20px; font-size:12px;">
+                    Paid
+                </span>
+            {% else %}
+                <span style="background:#28a745; color:white; padding:5px 10px; border-radius:20px; font-size:12px;">
+                    Free
+                </span>
+            {% endif %}
+        </div>
+
+        <p style="margin-top:8px;">
+            {{ course.description }}
+        </p>
+
+        <p style="margin-top:8px;">
+            <strong>Price:</strong> ₹ {{ course.price }}
+        </p>
+
+        <div style="margin-top:15px;">
+
+            {% if course.is_paid %}
+                <a href="{% url 'initiate_payment' course.id %}">
+                    <button>Buy Course</button>
+                </a>
+            {% else %}
+                <a href="{% url 'enroll_course' course.id %}">
+                    <button>Enroll Free</button>
+                </a>
+            {% endif %}
+
+        </div>
+
+    </div>
+    {% empty %}
+        <div class="card" style="text-align:center;">
+            <p>No courses available now.</p>
+        </div>
+    {% endfor %}
+
+    <div style="text-align:center; margin-top:20px;">
+        <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>

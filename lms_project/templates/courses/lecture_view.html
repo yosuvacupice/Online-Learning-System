@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ lecture.title }}</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h2>{{ lecture.title }}</h2>
+
+        {% if lecture.video %}
+            <video id="videoPlayer" width="100%" controls>
+                <source src="{{ lecture.video.url }}" type="video/mp4">
+            </video>
+        {% else %}
+            <p style="color:red;">Video not available.</p>
+        {% endif %}
+
+        <div style="text-align:center; margin-top:20px;">
+            <a href="{% url 'dashboard' %}">
+                <button>Back to Dashboard</button>
+            </a>
+        </div>
+
+    </div>
+</div>
+<script>
+const video = document.getElementById("videoPlayer");
+
+video.addEventListener("ended", function() {
+
+    fetch("{% url 'complete_lecture' lecture.id %}")
+        .then(response => response.json())
+        .then(data => {
+            alert("Lecture Completed ✅");
+        });
+
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Successful</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <div class="card" style="max-width:400px; margin:auto; text-align:center;">
+        
+        <h2 style="color:green;">Payment Successful ✅</h2>
+
+        <p><strong>Transaction ID:</strong></p>
+        <p style="font-size:12px;">{{ payment.transaction_id }}</p>
+
+        <p style="margin-top:15px;">
+            You are now enrolled in the course.
+        </p>
+
+        <a href="{% url 'dashboard' %}">
+            <button>Go to Dashboard</button>
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

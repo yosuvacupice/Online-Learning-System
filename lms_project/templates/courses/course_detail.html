@@ -1,0 +1,58 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+<div class="container">
+
+    <div class="card">
+        <h2>{{ course.title }}</h2>
+        <p>{{ course.description }}</p>
+    </div>
+
+    {% for module in modules %}
+        <div class="card">
+            <h3>{{ module.title }}</h3>
+
+            <ul>
+{% for lecture in module.lecture_set.all %}
+    <li style="margin-bottom:8px;">
+
+        {% if lecture.id in completed_lectures %}
+            <!-- Completed lecture -->
+            <a href="{% url 'view_lecture' lecture.id %}">
+                ▶ {{ lecture.title }} ✅
+            </a>
+
+        {% elif forloop.first %}
+            <!-- First lecture always open -->
+            <a href="{% url 'view_lecture' lecture.id %}">
+                ▶ {{ lecture.title }}
+            </a>
+
+        {% else %}
+            {% with previous=module.lecture_set.all|slice:forloop.counter0|last %}
+                {% if previous.id in completed_lectures %}
+                    <a href="{% url 'view_lecture' lecture.id %}">
+                        ▶ {{ lecture.title }}
+                    </a>
+                {% else %}
+                    <span style="color:gray;">
+                        🔒 {{ lecture.title }}
+                    </span>
+                {% endif %}
+            {% endwith %}
+        {% endif %}
+
+    </li>
+{% endfor %}
+</ul>
+
+
+
+        </div>
+    {% endfor %}
+
+    <div style="text-align:center;">
+        <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+    </div>
+
+</div>

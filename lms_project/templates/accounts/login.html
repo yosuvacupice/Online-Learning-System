@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <div class="card" style="max-width:400px; margin:auto;">
+        <h2>Login</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <p style="color:red; text-align:center;">
+                    Invalid username or password.
+                </p>
+            {% endif %}
+
+            <label>Username</label>
+            {{ form.username }}
+
+            <label>Password</label>
+            <div style="position:relative;">
+                {{ form.password }}
+
+                <i class="ri-eye-line"
+                   onclick="togglePassword()"
+                   style="position:absolute; right:10px; top:10px; cursor:pointer;"></i>
+            </div>
+
+            <div style="text-align:center; margin-top:15px;">
+                <button type="submit">Login</button>
+            </div>
+        </form>
+
+        <p style="text-align:center; margin-top:15px;">
+            Don't have an account?
+            <a href="{% url 'register' %}">Register</a>
+        </p>
+    </div>
+</div>
+
+<script>
+function togglePassword() {
+    const field = document.getElementById("passwordField");
+    if (field.type === "password") {
+        field.type = "text";
+    } else {
+        field.type = "password";
+    }
+}
+</script>
+
+</body>
+</html>

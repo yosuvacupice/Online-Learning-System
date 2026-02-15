@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <div style="text-align:right; margin-bottom:10px;">
+        Welcome, <strong>{{ request.user.username }}</strong>
+    </div>
+
+    <h2>My Learning Dashboard</h2>
+
+    {% for enrollment in enrollments %}
+    <div class="card">
+
+        <h3>{{ enrollment.course.title }}</h3>
+
+        <p><strong>Progress:</strong> {{ enrollment.progress }}%</p>
+
+        <div class="progress-bar">
+            <div class="progress-fill"
+                data-progress="{{ enrollment.progress }}">
+            </div>
+        </div>
+
+        <div style="margin-top:15px;">
+
+            {% if enrollment.completed %}
+    <p style="color:green; font-weight:bold;">
+        Course Completed ✅
+    </p>
+
+    <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+
+        <a href="{% url 'add_review' enrollment.course.id %}">
+            <button>Add Review</button>
+        </a>
+
+        <a href="{% url 'course_detail' enrollment.course.id %}">
+            <button style="background:#555;">
+                Watch Again
+            </button>
+        </a>
+
+    </div>
+
+
+            {% else %}
+                <a href="{% url 'course_detail' enrollment.course.id %}">
+                    <button>Continue Learning</button>
+                </a>
+            {% endif %}
+
+        </div>
+
+    </div>
+    {% empty %}
+        <div class="card" style="text-align:center;">
+            <p>You have not enrolled in any course yet.</p>
+            <a href="{% url 'course_list' %}">
+                <button>Browse Courses</button>
+            </a>
+        </div>
+    {% endfor %}
+
+    <div style="text-align:center; margin-top:20px;">
+        <a href="{% url 'course_list' %}">Browse Courses</a> |
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.progress-fill').forEach(function(bar){
+    bar.style.width = bar.getAttribute('data-progress') + '%';
+});
+</script>
+</body>
+</html>
